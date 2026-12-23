@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#1a0c08">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Un regalo per te</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500;1,700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--pink:#F6BBCB;--deep:#E58AA4;--blush:#FDE4E7;--cream:#FDFBF8;--ink:#121212;--muted:#6d5a60;--red:#a4162b;--night:#240a10}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overscroll-behavior:none}
+body{margin:0;background:var(--night);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+#snow,#fx,#pull{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#snow{z-index:2;opacity:0;transition:opacity 1s}#fx{z-index:50}#pull{z-index:40;overflow:visible}
+.scene{position:fixed;inset:0;z-index:1}
+.serif{font-family:"Playfair Display",Georgia,serif}
+
+/* ---------- scena 1: l'albero e il pacco ---------- */
+#s1{overflow:hidden;background:#1a0c08;touch-action:none}
+.bgph{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(24px) brightness(.4)}
+#world{position:absolute;transform-origin:0 0;will-change:transform}
+#photo{position:absolute;inset:0;width:100%;height:100%;display:block;transition:filter 1.2s}
+#s1.zoom #photo{filter:blur(5px) brightness(.55)}
+#s1.deep #photo{filter:blur(9px) brightness(.45)}
+.ext{position:absolute;left:0;top:100%;width:100%;height:60%;object-fit:cover;object-position:50% 100%;transform:scaleY(-1);opacity:0;filter:blur(9px) brightness(.4);transition:opacity 1.2s;pointer-events:none}
+#s1.zoom .ext{opacity:1}
+.top{position:absolute;left:0;right:0;top:0;padding:calc(22px + env(safe-area-inset-top)) 20px 60px;text-align:center;color:var(--cream);background:linear-gradient(rgba(20,6,4,.75),rgba(20,6,4,0));transition:opacity .6s;pointer-events:none;z-index:3}
+.top h1{font:italic 500 clamp(32px,9vw,46px)/1.05 "Playfair Display",Georgia,serif;margin:0;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.top p{margin:6px 0 0;font-size:15px;opacity:.85}
+#s1.zoom .top{opacity:0}
+
+.gift{position:absolute;left:15%;bottom:9%;width:26%;aspect-ratio:200/220;cursor:pointer;touch-action:manipulation;filter:brightness(.86) saturate(.85) sepia(.14) contrast(.95) blur(.35px);transition:filter 1.3s}
+#s1.zoom .gift{filter:none}
+#gsvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#gsvg g,#gsvg path,#gsvg polygon{transform-box:fill-box}
+#lid{transform-origin:50% 100%}
+#rib1,#rib2{transform-origin:50% 0}
+#tag{transform-origin:0 50%;animation:swing 4s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-3deg)}}
+#lL{transform-origin:100% 85%}#lR{transform-origin:0 85%}
+#grab{opacity:0;transform-origin:center}
+#s1.close #grab{opacity:1;animation:pulse 1.2s ease-in-out infinite}
+.glow{position:absolute;left:52%;top:33%;width:220%;aspect-ratio:1;translate:-50% -50%;background:radial-gradient(closest-side,rgba(255,250,235,.95),rgba(255,226,170,.5) 40%,transparent);opacity:0;pointer-events:none;mix-blend-mode:screen}
+
+.hint{position:fixed;left:50%;translate:-50% 0;bottom:calc(3.5vh + env(safe-area-inset-bottom));z-index:30;white-space:nowrap;background:rgba(253,251,248,.94);padding:10px 18px;border-radius:999px;box-shadow:0 8px 22px -10px rgba(0,0,0,.6);transition:opacity .4s;font-size:14px;font-weight:500;color:var(--red);display:flex;align-items:center;gap:8px;pointer-events:none}
+/* ---------- intro: l'elfo porta il pacco ---------- */
+.gift{z-index:3}
+#elf{position:absolute;left:40%;bottom:2%;width:26%;aspect-ratio:1/2;overflow:visible;z-index:2;pointer-events:none;display:none;filter:saturate(.95) brightness(.96)}
+#elf .arm{transform-box:view-box;transition:transform .12s steps(2)}
+#armL{transform-origin:72px 185px;transform:rotate(12deg)}
+#armR{transform-origin:128px 185px;transform:rotate(-12deg)}
+#elf.carry #armL{transform:rotate(34deg)}
+#elf.carry #armR{transform:rotate(-34deg)}
+#elf.wave #armR{animation:wave .5s steps(1) infinite}
+@keyframes wave{0%{transform:rotate(-150deg)}50%{transform:rotate(-118deg)}}
+#elf.walk #legL{animation:stepA .34s steps(1) infinite}
+#elf.walk #legR{animation:stepA .34s steps(1) infinite reverse}
+#elf.walk #ebody{animation:bob .34s steps(1) infinite}
+@keyframes stepA{0%{transform:translateY(-12px)}50%{transform:none}}
+@keyframes bob{0%{transform:translateY(-5px)}50%{transform:none}}
+#ebody{transform-box:view-box;transform-origin:100px 400px;transition:transform .15s steps(2)}
+#elf.crouch #ebody{transform:translateY(10px) scaleY(.93)}
+#smile{display:none}
+#elf.happy #smile{display:inline}
+#elf.happy #neutral{display:none}
+#elf.talk #jaw,#elf.talk #jaw2{animation:jaw .24s steps(1) infinite}
+@keyframes jaw{0%{transform:translateY(7px)}50%{transform:none}}
+#elf.talk #head{animation:tilt .48s steps(1) infinite}
+#head{transform-box:view-box;transform-origin:100px 160px}
+@keyframes tilt{0%{transform:rotate(-3deg)}50%{transform:rotate(2deg)}}
+#bubble{opacity:0;transition:opacity .15s}
+#elf.talk #bubble{opacity:1}
+#s1.intro .top,#s1.intro~.hint{opacity:0}
+.skip{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:35;border:0;border-radius:999px;background:rgba(18,18,18,.55);color:#fff;font:500 13px Poppins,sans-serif;padding:9px 14px;min-height:36px;cursor:pointer;display:none}
+#s1.intro .skip{display:block}
+.hint i{width:8px;height:8px;border-radius:50%;background:#c8213a;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(.7);opacity:.5}50%{transform:scale(1.15);opacity:1}}
+
+/* ---------- scena 2: il biglietto piegato / gratta e vinci ---------- */
+#s2{display:none;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;background:radial-gradient(120% 80% at 50% 35%,#5a1a26 0,#300d14 55%,#1c070b 100%)}
+#s2::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,var(--pink) 0,var(--blush) 60%,var(--cream));opacity:0;transition:opacity 1.2s;pointer-events:none}
+#s2.opened::before{opacity:1}
+.wrap{position:relative;min-height:100%;max-width:440px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;justify-content:center}
+#s2.opened .wrap{justify-content:flex-start}
+.letter{--h:calc(min(100vw - 36px,404px) * .56);position:relative;width:100%;height:calc(var(--h) * 2);perspective:1400px;transition:transform 1.1s cubic-bezier(.5,0,.2,1),height 1.1s;cursor:pointer}
+.letter.closed{transform:translateY(calc(var(--h) * -.5))}
+.letter.closed.rise{animation:rise 1.1s cubic-bezier(.2,1.2,.35,1) both}
+@keyframes rise{from{transform:translateY(60vh) scale(.35) rotate(-8deg);opacity:0}30%{opacity:1}to{transform:translateY(calc(var(--h) * -.5))}}
+.half{position:absolute;left:0;right:0;height:var(--h)}
+.hb{bottom:0;border-radius:0 0 14px 14px;overflow:hidden}
+.ht{top:0;transform-origin:50% 100%;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.5,0,.2,1);z-index:2}
+.letter.closed .ht{transform:rotateX(-179.6deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.ht .in{border-radius:14px 14px 0 0}
+.ht .out{transform:rotateX(180deg);border-radius:0 0 14px 14px;background:linear-gradient(170deg,#fffdf9,#f1e9df);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink);box-shadow:inset 0 -1px 0 rgba(0,0,0,.05)}
+.out .per{font:500 13px Poppins;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.out .nome{font:italic 700 clamp(40px,12vw,54px)/1 "Playfair Display",serif;color:var(--red)}
+.out .star{width:34px;height:34px;margin-top:14px}
+.in,.hb{background:radial-gradient(130% 90% at 100% 0,#fbd3dd 0,transparent 55%),linear-gradient(160deg,#f4a9bd,#f6bbcb 50%,#ef9fb5);color:var(--ink)}
+.hb{background-position:0 calc(var(--h) * -1)}
+.letter{filter:drop-shadow(0 24px 30px rgba(0,0,0,.35))}
+#s2.opened .letter{filter:drop-shadow(0 22px 26px rgba(160,50,85,.35))}
+.in{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px 20px 10px}
+.in img{width:44%;max-width:170px;margin-bottom:12px}
+.in h2{font:italic 700 clamp(24px,7.4vw,34px)/1.08 "Playfair Display",serif;margin:0;text-wrap:balance}
+.fold{position:absolute;left:0;right:0;top:0;height:14px;background:linear-gradient(rgba(150,50,80,.18),transparent);pointer-events:none}
+.hbin{position:absolute;inset:0;padding:16px 18px 18px;display:flex;flex-direction:column}
+.row{display:flex;justify-content:space-between;align-items:flex-end;color:#fff}
+.row .lbl{font-size:13px;font-weight:600;letter-spacing:.04em}
+.row .val{font:700 clamp(40px,12vw,56px)/1 "Playfair Display",serif}
+.strip{position:relative;flex:none;height:clamp(66px,22vw,86px);margin-top:auto;border-radius:10px;background:#fff;display:grid;place-items:center;overflow:hidden}
+.code{font:600 clamp(17px,5.4vw,23px)/1 Poppins,monospace;letter-spacing:.12em;color:var(--ink);white-space:nowrap}
+#scratch{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .7s}
+
+.below{width:100%;text-align:center;opacity:0;transition:opacity .8s .5s;pointer-events:none}
+#s2.opened .below{opacity:1;pointer-events:auto}
+#s2:not(.opened){overflow:hidden}
+#s2:not(.opened) .below{position:absolute;left:18px;right:18px;top:100%}
+.what{margin:22px auto 0;max-width:340px;font-size:16px;line-height:1.45;text-wrap:balance}
+.what b{font-weight:600}
+.say{margin:14px 0 0;color:var(--muted);font-size:14px;display:flex;gap:8px;align-items:center;justify-content:center}
+.shop{margin-top:22px}
+.shop p{margin:0 0 12px;font-size:14px;color:var(--muted)}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#f3eef0;box-shadow:0 6px 14px -10px rgba(120,40,70,.5)}
+.after{display:none;width:100%;margin-top:22px}
+.after.on{display:block;animation:fadeUp .8s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:0;border-radius:999px;font:600 16px Poppins,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.b1{background:var(--ink);color:#fff}
+.b2{background:var(--pink);color:var(--ink);margin-top:10px}
+.how{font-size:13px;color:var(--muted);margin:14px 4px 0;line-height:1.5}
+.note{margin-top:24px;background:#fff;border-radius:14px;padding:22px 22px 20px;text-align:left;box-shadow:0 10px 30px -18px rgba(160,50,85,.4);font-size:15.5px}
+.note p{margin:0 0 10px}
+.note .sign{font:italic 600 19px "Playfair Display",serif;margin:12px 0 0;text-align:right}
+.again{background:none;border:0;color:var(--muted);font:500 13px Poppins;margin:22px 0 0;padding:12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));translate:-50% 0;background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .3s;z-index:60;pointer-events:none}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+
+<section class="scene intro" id="s1">
+  <img class="bgph" src="img/albero.jpg" alt="">
+  <div id="world">
+    <img id="photo" src="img/albero.jpg" alt="Il nostro albero di Natale con i regali">
+    <img class="ext" src="img/albero.jpg" alt="" aria-hidden="true">
+    <div class="gift" id="gift" role="button" tabindex="0" aria-label="Il pacco di Carola">
+      <svg id="gsvg" viewBox="0 0 200 220" aria-hidden="true">
+        <defs>
+          <pattern id="pF" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#b51b33"/><circle cx="2.2" cy="2.2" r="1.05" fill="#f6dfe2" fill-opacity=".55"/><circle cx="6.7" cy="6.7" r=".95" fill="#f3d27a" fill-opacity=".6"/></pattern>
+          <pattern id="pT" href="#pF" patternTransform="matrix(1 0 -.875 1 0 0)"/>
+          <pattern id="pS" href="#pF" patternTransform="matrix(.66 -.75 0 1 0 0)"/>
+          <linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#b47e26"/><stop offset=".45" stop-color="#f6dc8e"/><stop offset=".55" stop-color="#f3d27a"/><stop offset="1" stop-color="#b47e26"/></linearGradient>
+          <linearGradient id="goldS" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d9ac4c"/><stop offset="1" stop-color="#8f6118"/></linearGradient>
+          <linearGradient id="shF" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
+          <linearGradient id="shS" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".42"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+          <linearGradient id="hiT" x1="1" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe2b0" stop-opacity=".32"/><stop offset=".7" stop-color="#ffe2b0" stop-opacity="0"/></linearGradient>
+          <linearGradient id="inG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1a0306"/><stop offset="1" stop-color="#4a0b16"/></linearGradient>
+          <filter id="blurS" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
+          <filter id="blurA" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter>
+        </defs>
+        <!-- ombra a terra -->
+        <polygon points="24,208 146,208 190,160 68,160" fill="#000" opacity=".55" filter="url(#blurS)" transform="translate(8 6)"/>
+        <polygon points="28,205 139,205 181,157 70,157" fill="#000" opacity=".7" filter="url(#blurA)"/>
+        <!-- interno del pacco (si vede quando si toglie il coperchio) -->
+        <polygon points="28,98 138,98 180,50 70,50" fill="url(#inG)"/>
+        <polygon points="70,50 180,50 180,62 70,62" fill="#000" opacity=".35"/>
+        <g id="inletter" opacity="0">
+          <rect x="66" y="58" width="80" height="54" rx="2" fill="#fbf6ee" transform="skewX(-8)"/>
+          <text x="98" y="80" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-style="italic" font-weight="700" font-size="13" fill="#a4162b">Carola</text>
+        </g>
+        <!-- corpo -->
+        <polygon points="28,98 138,98 138,204 28,204" fill="url(#pF)"/>
+        <polygon points="28,98 138,98 138,204 28,204" fill="url(#shF)"/>
+        <polygon points="138,98 180,50 180,156 138,204" fill="url(#pS)"/>
+        <polygon points="138,98 180,50 180,156 138,204" fill="url(#shS)"/>
+        <g id="rib2">
+          <polygon points="76,98 90,98 90,204 76,204" fill="url(#gold)"/>
+          <polygon points="76,98 90,98 90,204 76,204" fill="url(#shF)" opacity=".7"/>
+          <polygon points="156.1,77.4 161.9,70.6 161.9,176.6 156.1,183.4" fill="url(#goldS)"/>
+        </g>
+        <path d="M28 204 L138 204 L180 156" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="1.2"/>
+        <!-- cartellino -->
+        <g transform="translate(100 140)"><g id="tag">
+          <path d="M0 0 C6 -8 10 -14 12 -22" fill="none" stroke="#e9cf8a" stroke-width="1"/>
+          <rect x="-2" y="0" width="50" height="20" rx="3" fill="#f7f1e6" transform="rotate(8)"/>
+          <circle cx="3" cy="10.5" r="1.6" fill="#c8213a" transform="rotate(8)"/>
+          <text x="26" y="14.5" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-style="italic" font-weight="700" font-size="12" fill="#121212" transform="rotate(8)">Carola</text>
+        </g></g>
+        <!-- coperchio -->
+        <g id="lid">
+          <polygon points="25,95 141,95 141,118 25,118" fill="url(#pF)"/>
+          <polygon points="25,95 141,95 141,118 25,118" fill="#000" opacity=".22"/>
+          <polygon points="141,95 183,47 183,70 141,118" fill="url(#pS)"/>
+          <polygon points="141,95 183,47 183,70 141,118" fill="#000" opacity=".5"/>
+          <polygon points="25,95 141,95 183,47 67,47" fill="url(#pT)"/>
+          <polygon points="25,95 141,95 183,47 67,47" fill="url(#hiT)"/>
+          <path d="M25 118 L141 118 L183 70" fill="none" stroke="#000" stroke-opacity=".4" stroke-width="2"/>
+          <g id="rib1">
+            <polygon points="76,95 90,95 132,47 118,47" fill="url(#gold)"/>
+            <polygon points="43.1,74.4 159.1,74.4 164.9,67.6 48.9,67.6" fill="url(#gold)"/>
+            <polygon points="76,95 90,95 90,118 76,118" fill="url(#gold)"/>
+            <polygon points="76,95 90,95 90,118 76,118" fill="#000" opacity=".15"/>
+            <polygon points="159.1,74.4 164.9,67.6 164.9,89.6 159.1,96.4" fill="url(#goldS)"/>
+          </g>
+        </g>
+        <!-- fiocco -->
+        <g id="bow"><g style="transform-box:view-box" transform="translate(104 71) scale(.62) translate(-60 -52)">
+          <g id="tails"><path d="M57 54 C52 66 44 76 36 88 L45 89 C51 79 57 69 60 58Z" fill="#e9bf5f" stroke="#a8741d"/>
+          <path d="M63 54 C68 66 76 76 84 88 L75 89 C69 79 63 69 60 58Z" fill="#e9bf5f" stroke="#a8741d"/></g>
+          <ellipse cx="60" cy="56" rx="50" ry="10" fill="#000" opacity=".25" filter="url(#blurA)"/>
+          <path id="lL" d="M60 52 C40 20 8 6 6 30 C4 52 36 56 60 52Z" fill="url(#gold)" stroke="#a8741d" stroke-width="1.5"/>
+          <path id="lR" d="M60 52 C80 20 112 6 114 30 C116 52 84 56 60 52Z" fill="url(#gold)" stroke="#a8741d" stroke-width="1.5"/>
+          <ellipse id="knot" cx="60" cy="52" rx="9" ry="8" fill="#f3d27a" stroke="#a8741d" stroke-width="1.5"/>
+          <circle id="grab" cx="80" cy="86" r="6" fill="none" stroke="#fdfbf8" stroke-width="2"/>
+        </g></g>
+      </svg>
+      <div class="glow" id="glow"></div>
+    </div>
+    <svg id="elf" viewBox="0 0 200 400" aria-hidden="true">
+      <defs>
+        <pattern id="stripes" width="20" height="16" patternUnits="userSpaceOnUse"><rect width="20" height="16" fill="#fff"/><rect width="20" height="8" fill="#c8213a"/></pattern>
+        <clipPath id="cU"><rect x="0" y="0" width="200" height="142"/></clipPath>
+        <clipPath id="cL"><rect x="0" y="142" width="200" height="40"/></clipPath>
+        <clipPath id="cU2"><rect x="0" y="0" width="200" height="139"/></clipPath>
+        <clipPath id="cL2"><rect x="0" y="139" width="200" height="45"/></clipPath>
+      </defs>
+      <ellipse cx="100" cy="396" rx="72" ry="9" fill="#000" opacity=".38"/>
+      <g id="ebody">
+        <g id="legL"><rect x="76" y="296" width="20" height="78" fill="url(#stripes)" stroke="#7a0f1e" stroke-width="2"/>
+          <path d="M98 370 L98 388 L66 388 Q40 388 34 366 Q50 378 70 370Z" fill="#1f8a3a" stroke="#0c3d18" stroke-width="2.5"/><circle cx="34" cy="366" r="5" fill="#f3d27a"/></g>
+        <g id="legR"><rect x="104" y="296" width="20" height="78" fill="url(#stripes)" stroke="#7a0f1e" stroke-width="2"/>
+          <path d="M102 370 L102 388 L134 388 Q160 388 166 366 Q150 378 130 370Z" fill="#1f8a3a" stroke="#0c3d18" stroke-width="2.5"/><circle cx="166" cy="366" r="5" fill="#f3d27a"/></g>
+        <g class="arm" id="armL"><rect x="62" y="182" width="20" height="78" rx="9" fill="#2a9a44" stroke="#145c25" stroke-width="2.5"/><circle cx="72" cy="266" r="12" fill="#fff" stroke="#9a9a9a" stroke-width="2"/></g>
+        <g class="arm" id="armR"><rect x="118" y="182" width="20" height="78" rx="9" fill="#2a9a44" stroke="#145c25" stroke-width="2.5"/><circle cx="128" cy="266" r="12" fill="#fff" stroke="#9a9a9a" stroke-width="2"/></g>
+        <path d="M70 165 L130 165 L152 300 L48 300 Z" fill="#2a9a44" stroke="#145c25" stroke-width="2.5"/>
+        <path d="M48 298 L56 316 L64 298 L72 316 L80 298 L88 316 L96 298 L104 316 L112 298 L120 316 L128 298 L136 316 L144 298 L152 316 L152 298Z" fill="#2a9a44" stroke="#145c25" stroke-width="2.5" stroke-linejoin="round"/>
+        <rect x="54" y="262" width="92" height="14" fill="#1b1b1b"/>
+        <rect x="90" y="259" width="20" height="20" fill="none" stroke="#f3d27a" stroke-width="4"/>
+        <circle cx="100" cy="206" r="4" fill="#f3d27a"/><circle cx="100" cy="232" r="4" fill="#f3d27a"/>
+        <path d="M60 160 L71 184 L82 164 L92 186 L100 168 L108 186 L118 164 L129 184 L140 160 Z" fill="#c8213a" stroke="#7a0f1e" stroke-width="2" stroke-linejoin="round"/>
+        <g id="head">
+          <path d="M60 112 L34 78 L66 100Z" fill="#e6b29a" stroke="#a8705a" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M142 112 L168 78 L136 100Z" fill="#e6b29a" stroke="#a8705a" stroke-width="2" stroke-linejoin="round"/>
+          <g id="neutral">
+            <ellipse cx="104" cy="143" rx="17" ry="6" fill="#3a0d0d"/>
+            <image href="img/testa.png" x="35" y="20" width="130" height="147" clip-path="url(#cU)"/>
+            <g id="jaw"><image href="img/testa.png" x="35" y="20" width="130" height="147" clip-path="url(#cL)"/></g>
+          </g>
+          <g id="smile">
+            <ellipse cx="102" cy="141" rx="24" ry="6" fill="#3a0d0d"/>
+            <image href="img/testa_sorriso.png" x="35" y="20" width="130" height="147" clip-path="url(#cU2)"/>
+            <g id="jaw2"><image href="img/testa_sorriso.png" x="35" y="20" width="130" height="147" clip-path="url(#cL2)"/></g>
+          </g>
+          <path d="M40 70 C58 18 104 -24 176 -30 C146 -8 150 30 160 70Z" fill="#2a9a44" stroke="#145c25" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M33 60 Q100 40 167 60 L167 80 Q100 60 33 80Z" fill="#c8213a" stroke="#7a0f1e" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="178" cy="-31" r="13" fill="#fff" stroke="#bdbdbd" stroke-width="2"/>
+        </g>
+      </g>
+      <g id="bubble">
+        <path d="M-180 4 H-14 Q0 4 0 18 V70 Q0 84 -14 84 H-40 L-6 112 L-62 84 H-166 Q-180 84 -180 70 V18 Q-180 4 -166 4Z" fill="#fff" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+        <text x="-90" y="38" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="600" font-size="17" fill="#121212">Questo è per te,</text>
+        <text x="-90" y="68" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-style="italic" font-weight="700" font-size="25" fill="#a4162b">Carola!</text>
+      </g>
+    </svg>
+  </div>
+  <button class="skip" id="skip" type="button">Salta ›</button>
+  <div class="top">
+    <h1>Buon Natale</h1>
+    <p>Sotto l'albero c'è un pacco con il tuo nome</p>
+  </div>
+</section>
+
+<section class="scene" id="s2">
+  <div class="wrap">
+    <div class="letter closed" id="letter" role="button" tabindex="0" aria-label="Apri il biglietto">
+      <div class="half ht">
+        <div class="face in">
+          <img src="logo.png" alt="Nicole P Cosmetics">
+          <h2>Auguri alla mia sorella preferita</h2>
+        </div>
+        <div class="face out">
+          <div class="per">Per</div>
+          <div class="nome">Carola</div>
+          <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 8.7l7.1-.6z" fill="#d9a441" stroke="#a8741d" stroke-width=".8"/></svg>
+        </div>
+      </div>
+      <div class="half hb">
+        <div class="fold"></div>
+        <div class="hbin">
+          <div class="row"><span class="lbl">Buono regalo</span><span class="val">€50</span></div>
+          <div class="strip">
+            <span class="code" id="code"></span>
+            <canvas id="scratch" aria-label="Gratta per scoprire il codice"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="below">
+      <p class="what">Il tuo regalo è un <b>buono da €50</b> da spendere su <b>Nicole P Cosmetics</b></p>
+      <p class="say" id="say">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5A6.5 6.5 0 0 1 11.5 21h-.6a6 6 0 0 1-4.6-2.2L3.6 15.5a1.6 1.6 0 0 1 2.3-2.2L9 15"/></svg>
+        Gratta la striscia argentata con il dito
+      </p>
+      <div class="after" id="after">
+        <button class="btn b1" id="copy" type="button">Copia il codice</button>
+        <a class="btn b2" href="https://nicolepallado.it" target="_blank" rel="noopener">Vai su nicolepallado.it</a>
+        <p class="how">Scegli quello che ti piace e incolla il codice al pagamento, nel campo del codice sconto o buono regalo.</p>
+      </div>
+      <div class="shop">
+        <p>Pochette, accessori per capelli, borse, borracce e tanto altro</p>
+        <div class="thumbs">
+          <img src="img/pochette.jpg" alt="Pochette in vinile rosa">
+          <img src="img/capelli.jpg" alt="Pinza per capelli leopardata">
+          <img src="img/borsa.jpg" alt="Tote bag leopardata">
+          <img src="img/borraccia.jpg" alt="Borraccia termica">
+        </div>
+      </div>
+      <div class="note" id="note" hidden>
+        <p>Quest'anno il pacchetto non potevo fartelo davvero, allora te l'ho fatto così.</p>
+        <p>Prenditi qualcosa che ti piace, senza pensarci troppo.</p>
+        <p class="sign">Alberto</p>
+      </div>
+      <button class="again" id="again" type="button">Riguarda da capo</button>
+    </div>
+  </div>
+</section>
+
+<div class="hint" id="hint"><i></i><span>Tocca il pacco di Carola</span></div>
+<svg id="pull" aria-hidden="true"><path id="pullB" fill="none" stroke="#a8741d" stroke-width="20" stroke-linecap="round"/><path id="pullW" fill="none" stroke="#f3d27a" stroke-width="15" stroke-linecap="round"/></svg>
+<canvas id="fx"></canvas>
+<div class="toast" id="toast">Codice copiato</div>
+
+<script>(()=>{const k=[66, 126, 37, 129, 119, 83, 107],b=atob("BUxtx1cWKgNNBbQxZyNiPGPCTg==");document.getElementById("code").textContent=[...b].map((c,i)=>String.fromCharCode(c.charCodeAt(0)^k[i%k.length])).join("")})()</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const dpr = Math.min(window.devicePixelRatio || 1, 2);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const buzz = p => { try { navigator.vibrate && navigator.vibrate(p) } catch (e) {} };
+const anim = (el, k, o) => el.animate(k, Object.assign({fill: 'forwards', easing: 'cubic-bezier(.2,.8,.2,1)'}, o));
+
+/* ---------- neve (scena del biglietto) ---------- */
+const snow = $('snow'), sx = snow.getContext('2d');
+let flakes = [];
+function sizeSnow() {
+  snow.width = innerWidth * dpr; snow.height = innerHeight * dpr;
+  flakes = Array.from({length: Math.round(innerWidth / 9)}, () => ({
+    x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+    r: 1 + Math.random() * 2.6, s: .3 + Math.random() * .8, d: Math.random() * 6.28
+  }));
+}
+
+/* ---------- coriandoli e polvere ---------- */
+const fx = $('fx'), fc = fx.getContext('2d');
+let parts = [];
+const COLS = ['#F6BBCB', '#E58AA4', '#ffffff', '#FDE4E7', '#d9a441', '#f3d27a', '#c8213a'];
+function sizeFx() { fx.width = innerWidth * dpr; fx.height = innerHeight * dpr; }
+function burst(x, y, n, power = 1) {
+  if (reduce) return;
+  for (let i = 0; i < n; i++) {
+    const a = -Math.PI / 2 + (Math.random() - .5) * 2.2, v = (6 + Math.random() * 10) * power;
+    parts.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: .28, w: 5 + Math.random() * 7, h: 3 + Math.random() * 5,
+      r: Math.random() * 6.28, vr: (Math.random() - .5) * .4, c: COLS[i % COLS.length], life: 160 + Math.random() * 80,
+      shape: Math.random() < .25 ? 'heart' : Math.random() < .5 ? 'dot' : 'rect'});
+  }
+}
+function dust(x, y) {
+  if (reduce) return;
+  for (let i = 0; i < 2; i++) parts.push({x: x + (Math.random() - .5) * 16, y, vx: (Math.random() - .5) * 1.5, vy: Math.random() * 1.5,
+    g: .25, w: 2 + Math.random() * 3, h: 2 + Math.random() * 3, r: Math.random() * 6, vr: .2, c: Math.random() < .5 ? '#cfc6c9' : '#f4eef0', life: 50, shape: 'rect'});
+}
+function heart(c, s) {
+  c.beginPath(); c.moveTo(0, s * .3);
+  c.bezierCurveTo(-s, -s * .4, -s * .4, -s * 1.1, 0, -s * .45);
+  c.bezierCurveTo(s * .4, -s * 1.1, s, -s * .4, 0, s * .3); c.fill();
+}
+function loop() {
+  sx.setTransform(dpr, 0, 0, dpr, 0, 0); sx.clearRect(0, 0, innerWidth, innerHeight);
+  sx.fillStyle = 'rgba(255,255,255,.8)';
+  for (const f of flakes) {
+    if (!reduce) { f.y += f.s; f.d += .01; f.x += Math.sin(f.d) * .3; }
+    if (f.y > innerHeight + 4) { f.y = -4; f.x = Math.random() * innerWidth; }
+    sx.beginPath(); sx.arc(f.x, f.y, f.r, 0, 6.28); sx.fill();
+  }
+  fc.setTransform(dpr, 0, 0, dpr, 0, 0); fc.clearRect(0, 0, innerWidth, innerHeight);
+  parts = parts.filter(p => p.life-- > 0 && p.y < innerHeight + 30);
+  for (const p of parts) {
+    p.vx *= .985; p.vy = p.vy * .985 + p.g; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+    fc.save(); fc.translate(p.x, p.y); fc.rotate(p.r); fc.globalAlpha = Math.min(1, p.life / 40); fc.fillStyle = p.c;
+    if (p.shape === 'heart') heart(fc, p.w * .9);
+    else if (p.shape === 'dot') { fc.beginPath(); fc.arc(0, 0, p.h * .6, 0, 6.28); fc.fill(); }
+    else { fc.scale(1, Math.cos(p.r * 2)); fc.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); }
+    fc.restore();
+  }
+  requestAnimationFrame(loop);
+}
+
+/* ---------- la foto riempie lo schermo, centrata su albero e pacco ---------- */
+const s1 = $('s1'), world = $('world'), gift = $('gift');
+const hintBox = $('hint'), hint = hintBox.querySelector('span');
+const RATIO = 1350 / 1800, FX = .44, FY = .62;
+function fit() {
+  // telefono in verticale: la foto riempie lo schermo; schermo largo: foto intera al centro
+  const W = innerWidth / innerHeight > .9 ? innerHeight * RATIO : Math.max(innerWidth, innerHeight * RATIO), H = W / RATIO;
+  const left = W < innerWidth ? (innerWidth - W) / 2 : Math.min(0, Math.max(innerWidth - W, innerWidth / 2 - W * FX));
+  const top = H <= innerHeight ? (innerHeight - H) / 2 : Math.min(0, Math.max(innerHeight - H, innerHeight / 2 - H * FY));
+  Object.assign(world.style, {width: W + 'px', height: H + 'px', left: left + 'px', top: top + 'px'});
+  const gw = W * .26;
+  gift.style.fontSize = Math.max(9, gw * .085) + 'px';
+  }
+const setHint = t => { hintBox.style.opacity = 0; setTimeout(() => { hint.textContent = t; hintBox.style.opacity = t ? 1 : 0; }, 250); };
+
+/* ---------- telecamera ---------- */
+let camAnim = null;
+const scaleNow = () => new DOMMatrix(getComputedStyle(world).transform).a || 1;
+function moveCam(tx, ty, s, dur) {
+  const from = getComputedStyle(world).transform;
+  camAnim && camAnim.cancel();
+  world.style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
+  camAnim = world.animate([{transform: from === 'none' ? 'none' : from}, {transform: world.style.transform}], {duration: reduce ? 0 : dur, easing: 'cubic-bezier(.65,0,.25,1)'});
+}
+function local(el) { // centro e larghezza di el in coordinate del mondo (senza zoom)
+  const s = scaleNow(), r = el.getBoundingClientRect(), w = world.getBoundingClientRect();
+  return {x: (r.left + r.width / 2 - w.left) / s, y: (r.top + r.height / 2 - w.top) / s, w: r.width / s, h: r.height / s};
+}
+function frame(p, s, x, y, dur) { moveCam(x - world.offsetLeft - s * p.x, y - world.offsetTop - s * p.y, s, dur); }
+
+/* inquadratura 1 -> 2: dal pacco sotto l'albero al pacco da vicino */
+let shot = 'intro';
+function goGift() {
+  shot = 'gift'; buzz(20);
+  const g = local(gift);
+  const s = Math.min(innerWidth * .74 / g.w, innerHeight * .5 / g.h);
+  frame({x: g.x, y: g.y + g.h * .05}, s, innerWidth / 2, innerHeight * .5, 1500);
+  s1.classList.add('zoom');
+  setHint('Tocca il pacco per aprirlo');
+}
+/* inquadratura 2 -> 3: primo piano sul fiocco */
+function goBow() {
+  shot = 'bow'; buzz(25);
+  const b = local($('bow')), k = local($('knot'));
+  const s = Math.min(innerWidth * .74 / b.w, innerHeight * .45 / b.w);
+  frame(k, s, innerWidth / 2, innerHeight * .4, 1100);
+  s1.classList.add('deep', 'close');
+  anim($('tag'), [{opacity: 1}, {opacity: 0}], {duration: 400});
+  setHint('Tira il nastro per sciogliere il fiocco');
+}
+gift.addEventListener('click', () => { if (shot === 'tree') goGift(); else if (shot === 'gift') goBow(); else if (shot === 'letter') takeLetter(); });
+gift.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  e.preventDefault();
+  if (shot === 'tree') goGift(); else if (shot === 'gift') goBow(); else if (shot === 'bow') { finger = null; untie(); } else if (shot === 'letter') takeLetter();
+});
+
+/* tirare il nastro */
+let pulling = false, prog = 0, start = null, finger = null;
+const PULL = () => Math.max(120, Math.min(innerWidth, innerHeight) * .4);
+function knotScreen() { const r = $('knot').getBoundingClientRect(); return {x: r.left + r.width / 2, y: r.top + r.height / 2}; }
+function drawPull() {
+  const lp = 1 - prog * .8;
+  $('lL').style.transform = `scale(${lp}) rotate(${prog * 25}deg)`;
+  $('lR').style.transform = `scale(${lp}) rotate(${-prog * 25}deg)`;
+  $('tails').style.opacity = 1 - prog * .7;
+  if (!finger || prog <= 0) { $('pullB').setAttribute('d', ''); $('pullW').setAttribute('d', ''); return; }
+  const k = knotScreen(), mx = (k.x + finger.x) / 2, my = Math.max(k.y, finger.y) + 30 * (1 - prog);
+  const d = `M${k.x} ${k.y} Q${mx} ${my} ${finger.x} ${finger.y}`;
+  $('pullB').setAttribute('d', d); $('pullW').setAttribute('d', d);
+}
+s1.addEventListener('pointerdown', e => {
+  if (shot !== 'bow') return;
+  pulling = true; start = {x: e.clientX, y: e.clientY}; finger = start; prog = 0;
+  try { s1.setPointerCapture(e.pointerId) } catch (_) {}
+});
+s1.addEventListener('pointermove', e => {
+  if (!pulling || shot !== 'bow') return;
+  e.preventDefault();
+  finger = {x: e.clientX, y: e.clientY};
+  const p = Math.min(1, Math.hypot(finger.x - start.x, finger.y - start.y) / PULL());
+  if (Math.floor(p * 8) > Math.floor(prog * 8)) buzz(6);
+  prog = p; drawPull();
+  if (prog >= 1) untie();
+});
+function release() {
+  if (!pulling) return; pulling = false;
+  if (shot !== 'bow') return;
+  const moved = finger && start ? Math.hypot(finger.x - start.x, finger.y - start.y) : 0;
+  if (moved < 8) {
+    anim($('bow'), [{transform: 'none'}, {transform: 'rotate(-6deg)'}, {transform: 'rotate(5deg)'}, {transform: 'none'}], {duration: 450, fill: 'none'});
+    setHint('Trascina il dito: tira il nastro!');
+    return;
+  }
+  const from = prog, t0 = performance.now(), f0 = finger;
+  (function back(t) { // il nastro torna indietro come un elastico
+    if (shot !== 'bow' || pulling) return;
+    const k = Math.min(1, (t - t0) / 350); prog = from * (1 - k) * (1 - k);
+    finger = {x: start.x + (f0.x - start.x) * (1 - k), y: start.y + (f0.y - start.y) * (1 - k)};
+    drawPull(); if (k < 1) requestAnimationFrame(back); else { finger = null; drawPull(); }
+  })(t0);
+}
+s1.addEventListener('pointerup', release); s1.addEventListener('pointercancel', release);
+
+function untie() {
+  shot = 'untied'; pulling = false; buzz([30, 40, 80]);
+  s1.classList.remove('close'); setHint('');
+  const k = knotScreen(), f = finger || {x: k.x + 100, y: k.y + 100};
+  const dx = f.x - k.x, dy = f.y - k.y, L = Math.hypot(dx, dy) || 1;
+  anim($('pull'), [{transform: 'none', opacity: 1}, {transform: `translate(${dx / L * 500}px,${dy / L * 500}px)`, opacity: 0}], {duration: 700, easing: 'ease-in'});
+  anim($('bow'), [{transform: 'none', opacity: 1}, {transform: 'translateY(-30px) scale(1.15) rotate(-8deg)', opacity: 1, offset: .3}, {transform: `translate(${dx / L * 160}px,-260px) rotate(${dx > 0 ? 140 : -140}deg) scale(.5)`, opacity: 0}], {duration: 900, easing: 'cubic-bezier(.3,.6,.4,1)'});
+  burst(k.x, k.y, 40, .6);
+  anim($('rib1'), [{transform: 'none', opacity: 1}, {transform: 'translateY(30px) scaleY(.2)', opacity: 0}], {duration: 600, delay: 250, easing: 'ease-in'});
+  anim($('rib2'), [{transform: 'none', opacity: 1}, {transform: 'translateY(60px)', opacity: 0}], {duration: 700, delay: 350, easing: 'ease-in'});
+  setTimeout(goOpen, 900);
+}
+
+/* inquadratura 4: il pacco si apre, dentro c'è un biglietto piegato */
+function goOpen() {
+  shot = 'opening';
+  const g = local(gift);
+  const s = Math.min(innerWidth * .66 / g.w, innerHeight * .42 / g.h);
+  frame({x: g.x, y: g.y}, s, innerWidth / 2, innerHeight * .6, 900);
+  setTimeout(() => anim($('lid'), [{transform: 'none'}, {transform: 'translateY(-5px) rotate(-2deg)'}, {transform: 'translateY(-2px) rotate(2deg)'}, {transform: 'translateY(-9px) rotate(-1deg)'}, {transform: 'translateY(-4px)'}], {duration: 700}), 800);
+  setTimeout(() => anim($('glow'), [{opacity: 0}, {opacity: .35}], {duration: 600}), 900);
+  setTimeout(popLid, 1600);
+}
+function popLid() {
+  const r = gift.getBoundingClientRect();
+  buzz([40, 60, 120]);
+  gift.classList.add('open');
+  anim($('lid'), [{transform: 'translateY(-4px)'}, {transform: 'translate(30px,-90px) rotate(18deg)', offset: .3}, {transform: 'translate(170px,-560px) rotate(80deg)', opacity: 0}], {duration: 1200, easing: 'cubic-bezier(.3,.6,.4,1)'});
+  anim($('glow'), [{opacity: .4, transform: 'scale(.7)'}, {opacity: .7, transform: 'scale(1.2)', offset: .35}, {opacity: .22, transform: 'scale(1)'}], {duration: 1800, delay: 100});
+  setTimeout(() => burst(r.left + r.width / 2, r.top + r.height * .3, 90, 1.1), 200);
+  // il biglietto spunta dal pacco
+  anim($('inletter'), [{opacity: 1, transform: 'translateY(0)'}, {opacity: 1, transform: 'translateY(-28px) rotate(-2deg)'}], {duration: 900, delay: 700, easing: 'cubic-bezier(.2,1.3,.4,1)'});
+  setTimeout(() => { shot = 'letter'; setHint('Prendi il biglietto'); }, 1500);
+}
+s1.addEventListener('click', e => { if (shot === 'letter' && !gift.contains(e.target)) takeLetter(); });
+
+/* scena 5: il biglietto piegato in due, da aprire */
+const s2 = $('s2'), letter = $('letter');
+function takeLetter() {
+  shot = 'paper'; buzz(20); setHint('');
+  anim($('inletter'), [{opacity: 1, transform: 'translateY(-28px) rotate(-2deg)'}, {transform: 'translateY(-260px) scale(1.6) rotate(4deg)', opacity: 0}], {duration: 700, easing: 'ease-in'});
+  setTimeout(() => {
+    anim(s1, [{opacity: 1}, {opacity: 0}], {duration: 500, easing: 'ease'}).onfinish = () => s1.style.display = 'none';
+    s2.style.display = 'block'; snow.style.opacity = 1;
+    requestAnimationFrame(initScratch);
+    letter.classList.add('rise');
+    setTimeout(() => setHint('Tocca il biglietto per aprirlo'), 900);
+  }, 450);
+}
+function unfold() {
+  if (shot !== 'paper') return;
+  shot = 'scratch'; buzz([20, 40, 20]); setHint('');
+  letter.classList.remove('rise'); letter.classList.remove('closed');
+  s2.classList.add('opened'); snow.style.opacity = .5;
+  setTimeout(() => {
+    const r = letter.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height * .3, 70, .9);
+  }, 1100);
+}
+letter.addEventListener('click', unfold);
+letter.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); unfold(); } });
+
+/* ---------- gratta e vinci ---------- */
+const sc = $('scratch'); let sctx, done = false, drawing = false, last = null, moves = 0;
+function paintFoil() {
+  const w = sc.clientWidth, h = sc.clientHeight;
+  sc.width = w * dpr; sc.height = h * dpr;
+  sctx = sc.getContext('2d', {willReadFrequently: true}); sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const g = sctx.createLinearGradient(0, 0, w, h);
+  g.addColorStop(0, '#cfc6c9'); g.addColorStop(.3, '#f4eef0'); g.addColorStop(.5, '#c9bfc3'); g.addColorStop(.72, '#f7f2f4'); g.addColorStop(1, '#bdb2b7');
+  sctx.fillStyle = g; sctx.fillRect(0, 0, w, h);
+  for (let i = 0; i < w * h / 14; i++) {
+    sctx.fillStyle = `rgba(${Math.random() < .5 ? '255,255,255' : '150,130,140'},${Math.random() * .35})`;
+    sctx.fillRect(Math.random() * w, Math.random() * h, 1.2, 1.2);
+  }
+  sctx.strokeStyle = 'rgba(255,255,255,.35)'; sctx.lineWidth = 1;
+  for (let x = -h; x < w; x += 9) { sctx.beginPath(); sctx.moveTo(x, h); sctx.lineTo(x + h, 0); sctx.stroke(); }
+  sctx.fillStyle = 'rgba(110,80,92,.75)'; sctx.font = `600 ${Math.max(13, Math.min(20, h * .26))}px Poppins, sans-serif`;
+  sctx.textAlign = 'center'; sctx.textBaseline = 'middle';
+  sctx.fillText('✦  Gratta qui  ✦', w / 2, h / 2 + 1);
+  sctx.globalCompositeOperation = 'destination-out';
+}
+function initScratch() { paintFoil(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!moves) paintFoil(); }); }
+function pos(e) { const r = sc.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; }
+function stroke(a, b) {
+  const s = Math.max(26, sc.clientHeight * .62);
+  sctx.lineWidth = s; sctx.lineCap = 'round'; sctx.lineJoin = 'round';
+  sctx.beginPath(); sctx.moveTo(a.x, a.y); sctx.lineTo(b.x, b.y); sctx.stroke();
+  sctx.beginPath(); sctx.arc(b.x, b.y, s / 2, 0, 6.28); sctx.fill();
+}
+function cleared() {
+  const d = sctx.getImageData(0, 0, sc.width, sc.height).data; let t = 0, n = 0;
+  for (let i = 3; i < d.length; i += 4 * 24) { n++; if (d[i] < 40) t++; }
+  return t / n;
+}
+sc.addEventListener('pointerdown', e => { if (shot !== 'scratch' || done || !sctx) return; e.stopPropagation(); drawing = true; try { sc.setPointerCapture(e.pointerId) } catch (_) {} last = pos(e); stroke(last, last); $('say').style.opacity = .35; });
+sc.addEventListener('pointermove', e => {
+  if (!drawing || done) return;
+  const p = pos(e); stroke(last, p); last = p;
+  const r = sc.getBoundingClientRect(); dust(r.left + p.x, r.top + p.y);
+  if (++moves % 6 === 0) buzz(4);
+  if (moves % 10 === 0 && cleared() > .45) reveal();
+});
+const up = () => { if (!drawing) return; drawing = false; if (!done && sctx && cleared() > .45) reveal(); };
+sc.addEventListener('pointerup', up); sc.addEventListener('pointercancel', up);
+
+function reveal() {
+  if (done) return; done = true; drawing = false;
+  sc.style.opacity = 0; buzz([30, 50, 30, 50, 90]);
+  const r = letter.getBoundingClientRect();
+  burst(r.left + r.width / 2, r.bottom - r.height * .2, 120, 1.1);
+  setTimeout(() => { burst(r.left + 20, r.bottom, 50, .9); burst(r.right - 20, r.bottom, 50, .9); }, 250);
+  $('say').style.display = 'none';
+  $('after').classList.add('on'); $('note').hidden = false;
+  setTimeout(() => $('after').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'}), 700);
+}
+
+/* ---------- copia codice ---------- */
+const toast = t => { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1800); };
+$('copy').addEventListener('click', async () => {
+  const code = $('code').textContent.replace(/\s+/g, '');
+  try { await navigator.clipboard.writeText(code); toast('Codice copiato'); }
+  catch (e) {
+    const ta = document.createElement('textarea'); ta.value = code; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = 0;
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, 99);
+    let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
+    ta.remove(); toast(ok ? 'Codice copiato' : 'Tieni premuto sul codice per copiarlo');
+  }
+});
+$('again').addEventListener('click', () => location.reload());
+
+addEventListener('resize', () => { sizeSnow(); sizeFx(); if (shot === 'tree') fit(); });
+/* ---------- intro (circa 10 secondi): l'elfo porta il pacco sotto l'albero ---------- */
+const elf = $('elf');
+let introAnims = [], introTimers = [];
+function playIntro() {
+  if (reduce) return endIntro();
+  elf.style.display = 'block';
+  const T = 10000, st = n => 'steps(' + n + ')';
+  introAnims.push(elf.animate([
+    {transform: 'translate(260%,0)', offset: 0, easing: st(26)},
+    {transform: 'translate(-65%,0)', offset: .36},
+    {transform: 'translate(-65%,0)', offset: .50, easing: st(4)},
+    {transform: 'translate(-32%,-14%)', offset: .53, easing: st(3)},
+    {transform: 'translate(0,0)', offset: .56},
+    {transform: 'translate(0,0)', offset: .80, easing: st(14)},
+    {transform: 'translate(260%,0)', offset: .96},
+    {transform: 'translate(260%,0)', offset: 1}
+  ], {duration: T, fill: 'forwards'}));
+  introAnims.push(gift.animate([
+    {transform: 'translate(356%,23%) scale(.72)', offset: 0, easing: st(26)},
+    {transform: 'translate(31%,23%) scale(.72)', offset: .36},
+    {transform: 'translate(31%,23%) scale(.72)', offset: .42, easing: st(5)},
+    {transform: 'translate(0,0) scale(1)', offset: .50},
+    {transform: 'translate(0,0) scale(1)', offset: 1}
+  ], {duration: T, fill: 'forwards'}));
+  const at = (ms, f) => introTimers.push(setTimeout(f, ms));
+  const c = elf.classList;
+  c.add('walk', 'carry');
+  at(3600, () => c.remove('walk'));
+  at(4200, () => c.add('crouch'));
+  at(5000, () => { c.remove('crouch', 'carry'); c.add('happy', 'walk'); elf.style.zIndex = 4; });
+  at(5600, () => c.remove('walk'));
+  at(5800, () => { c.add('talk', 'wave'); buzz(15); });
+  at(7800, () => c.remove('talk', 'wave'));
+  at(8000, () => c.add('walk'));
+  at(9700, endIntro);
+}
+function endIntro() {
+  introTimers.forEach(clearTimeout); introTimers = [];
+  introAnims.forEach(a => a.cancel()); introAnims = [];
+  elf.style.display = 'none'; elf.className.baseVal = '';
+  s1.classList.remove('intro');
+  if (shot === 'intro') shot = 'tree';
+}
+$('skip').addEventListener('click', e => { e.stopPropagation(); endIntro(); });
+fit(); sizeSnow(); sizeFx(); loop();
+Promise.all([...document.querySelectorAll('#photo, .bgph')].map(i => i.decode ? i.decode().catch(() => {}) : 0)).then(() => setTimeout(playIntro, 500));
+}
+</script>
+</body>
+</html>
