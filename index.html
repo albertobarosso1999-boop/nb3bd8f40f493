@@ -640,7 +640,7 @@ $('copy').addEventListener('click', async () => {
 });
 $('again').addEventListener('click', () => location.reload());
 
-addEventListener('resize', () => { sizeSnow(); sizeFx(); if (shot === 'tree') fit(); });
+addEventListener('resize', () => { sizeSnow(); sizeFx(); if (shot === 'tree' || shot === 'intro') fit(); });
 /* ---------- intro (circa 10 secondi): l'elfo porta il pacco sotto l'albero ---------- */
 const elf = $('elf');
 let introAnims = [], introTimers = [];
