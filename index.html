@@ -21,7 +21,7 @@ body{margin:0;background:var(--night);color:var(--ink);font:16px/1.55 Poppins,sy
 /* ---------- scena 1: l'albero e il pacco ---------- */
 #s1{overflow:hidden;background:#1a0c08;touch-action:none}
 .bgph{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(24px) brightness(.4)}
-#world{position:absolute;transform-origin:0 0;will-change:transform}
+#world{position:absolute;transform-origin:0 0}
 #photo{position:absolute;inset:0;width:100%;height:100%;display:block;transition:filter 1.2s}
 #s1.zoom #photo{filter:blur(5px) brightness(.55)}
 #s1.deep #photo{filter:blur(9px) brightness(.45)}
@@ -72,6 +72,8 @@ body{margin:0;background:var(--night);color:var(--ink);font:16px/1.55 Poppins,sy
 #head{transform-box:view-box;transform-origin:100px 160px}
 @keyframes tilt{0%{transform:rotate(-3deg)}50%{transform:rotate(2deg)}}
 #bubble{opacity:0;transition:opacity .15s}
+#elf .elfsvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#elf .bubsvg{position:absolute;left:-91%;top:0;width:92%;height:29%;overflow:visible}
 #elf.talk #bubble{opacity:1}
 #s1.intro .top,#s1.intro~.hint{opacity:0}
 .skip{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:35;border:0;border-radius:999px;background:rgba(18,18,18,.55);color:#fff;font:500 13px Poppins,sans-serif;padding:9px 14px;min-height:36px;cursor:pointer;display:none}
@@ -225,7 +227,7 @@ body{margin:0;background:var(--night);color:var(--ink);font:16px/1.55 Poppins,sy
       </svg>
       <div class="glow" id="glow"></div>
     </div>
-    <svg id="elf" viewBox="0 0 200 400" aria-hidden="true">
+    <div id="elf" aria-hidden="true"><svg class="elfsvg" viewBox="0 0 200 400">
       <defs>
         <pattern id="stripes" width="20" height="16" patternUnits="userSpaceOnUse"><rect width="20" height="16" fill="#fff"/><rect width="20" height="8" fill="#c8213a"/></pattern>
         <clipPath id="cU"><rect x="0" y="0" width="200" height="142"/></clipPath>
@@ -265,12 +267,13 @@ body{margin:0;background:var(--night);color:var(--ink);font:16px/1.55 Poppins,sy
           <circle cx="178" cy="-31" r="13" fill="#fff" stroke="#bdbdbd" stroke-width="2"/>
         </g>
       </g>
-      <g id="bubble">
+      
+    </svg>
+      <svg class="bubsvg" viewBox="-182 0 184 116"><g id="bubble">
         <path d="M-180 4 H-14 Q0 4 0 18 V70 Q0 84 -14 84 H-40 L-6 112 L-62 84 H-166 Q-180 84 -180 70 V18 Q-180 4 -166 4Z" fill="#fff" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
         <text x="-90" y="38" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="600" font-size="17" fill="#121212">Questo è per te,</text>
         <text x="-90" y="68" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-style="italic" font-weight="700" font-size="25" fill="#a4162b">Carola!</text>
-      </g>
-    </svg>
+      </g></svg></div>
   </div>
   <button class="skip" id="skip" type="button">Salta ›</button>
   <div class="top">
@@ -340,7 +343,7 @@ body{margin:0;background:var(--night);color:var(--ink);font:16px/1.55 Poppins,sy
 <canvas id="fx"></canvas>
 <div class="toast" id="toast">Codice copiato</div>
 
-<script>(()=>{const k=[66, 126, 37, 129, 119, 83, 107],b=atob("BUxtx1cWKgNNBbQxZyNiPGPCTg==");document.getElementById("code").textContent=[...b].map((c,i)=>String.fromCharCode(c.charCodeAt(0)^k[i%k.length])).join("")})()</script>
+<script>(()=>{const k=[222, 83, 52, 50, 226, 151, 115],b=atob("mWF8dMLSMp9gFAekozv+EXJx2w==");document.getElementById("code").textContent=[...b].map((c,i)=>String.fromCharCode(c.charCodeAt(0)^k[i%k.length])).join("")})()</script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -680,7 +683,7 @@ function playIntro() {
 function endIntro() {
   introTimers.forEach(clearTimeout); introTimers = [];
   introAnims.forEach(a => a.cancel()); introAnims = [];
-  elf.style.display = 'none'; elf.className.baseVal = '';
+  elf.style.display = 'none'; elf.setAttribute('class', '');
   s1.classList.remove('intro');
   if (shot === 'intro') shot = 'tree';
 }
