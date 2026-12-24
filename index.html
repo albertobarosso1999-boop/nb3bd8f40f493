@@ -363,7 +363,7 @@ body{margin:0;background:var(--night);color:var(--ink);font:16px/1.55 Poppins,sy
 <canvas id="fx"></canvas>
 <div class="toast" id="toast">Codice copiato</div>
 
-<script>(()=>{const k=[146, 118, 205, 206, 189, 130, 223],b=atob("1USFiJ3HntNF7fv7tpeyNIuNhA==");document.getElementById("code").textContent=[...b].map((c,i)=>String.fromCharCode(c.charCodeAt(0)^k[i%k.length])).join("")})()</script>
+<script>(()=>{const k=[141, 77, 85, 138, 200, 141, 63],b=atob("yn8dzOjIfsx+db+OuXetDxPJ8Q==");document.getElementById("code").textContent=[...b].map((c,i)=>String.fromCharCode(c.charCodeAt(0)^k[i%k.length])).join("")})()</script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -728,6 +728,17 @@ const music = (() => {
   for (let q = 0; q < LEN; q++) ev.push({t: q, k: 'j', v: q % 2 ? .5 : 1});
   ev.sort((a, b) => a.t - b.t);
   let noise = null;
+  // iPhone: un <audio> muto in loop porta la sessione audio su "riproduzione", cosi' si sente anche col silenzioso
+  function unlockIOS() {
+    try {
+      const sr = 8000, n = sr / 2, buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+      const w = (o, str) => [...str].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+      w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+      v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+      const a = new Audio(URL.createObjectURL(new Blob([buf], {type: 'audio/wav'})));
+      a.loop = true; a.setAttribute('playsinline', ''); a.volume = .01; a.play().catch(() => {});
+    } catch (_) {}
+  }
   function tone(at, f, d, vol, bright) {
     const o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain(), g2 = ac.createGain();
     o.type = 'sine'; o.frequency.value = f; o2.type = 'sine'; o2.frequency.value = f * (bright ? 4 : 2);
@@ -740,7 +751,7 @@ const music = (() => {
   function jingle(at, v) {
     const src = ac.createBufferSource(), hp = ac.createBiquadFilter(), g = ac.createGain();
     src.buffer = noise; hp.type = 'highpass'; hp.frequency.value = 7000;
-    g.gain.setValueAtTime(.05 * v, at); g.gain.exponentialRampToValueAtTime(.0001, at + .12);
+    g.gain.setValueAtTime(.09 * v, at); g.gain.exponentialRampToValueAtTime(.0001, at + .12);
     src.connect(hp); hp.connect(g); g.connect(master); src.start(at); src.stop(at + .14);
   }
   function tick() {
@@ -748,8 +759,8 @@ const music = (() => {
       const e = ev[idx];
       const at = next + e.t * B;
       if (at > ac.currentTime + .6) break;
-      if (e.k === 'm') tone(at, e.f, e.d, .16, true);
-      else if (e.k === 'b') tone(at, e.f, e.d, .07, false);
+      if (e.k === 'm') tone(at, e.f, e.d, .42, true);
+      else if (e.k === 'b') tone(at, e.f, e.d, .16, false);
       else jingle(at, e.v);
       idx++;
       if (idx >= ev.length) { idx = 0; next += LEN * B; }
@@ -761,7 +772,9 @@ const music = (() => {
       try {
         if (navigator.audioSession) navigator.audioSession.type = 'playback';
         ac = new (window.AudioContext || window.webkitAudioContext)();
-        master = ac.createGain(); master.gain.value = .9; master.connect(ac.destination);
+        const comp = ac.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; comp.connect(ac.destination);
+        master = ac.createGain(); master.gain.value = 1; master.connect(comp);
+        unlockIOS();
         noise = ac.createBuffer(1, ac.sampleRate * .2, ac.sampleRate);
         const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
         ac.resume(); next = ac.currentTime + .15; timer = setInterval(tick, 120); tick();
@@ -770,7 +783,7 @@ const music = (() => {
     },
     toggle() {
       if (!ac) return; muted = !muted;
-      master.gain.setTargetAtTime(muted ? 0 : .9, ac.currentTime, .05);
+      master.gain.setTargetAtTime(muted ? 0 : 1, ac.currentTime, .05);
       $('mute').classList.toggle('muted', muted);
     },
     pause(h) { if (!ac) return; h ? ac.suspend() : ac.resume(); }
